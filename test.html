@@ -1,0 +1,33 @@
+<button id="start">Speak Now</button>
+<p id="result"></p>
+
+<script>
+const btn = document.getElementById("start");
+const result = document.getElementById("result");
+
+btn.onclick = () => {
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    alert("SpeechRecognition not supported. Use Chrome!");
+    return;
+  }
+
+  const recog = new SpeechRecognition();
+  recog.lang = "en-US";
+  recog.continuous = false;
+  recog.interimResults = false;
+
+  recog.onstart = () => console.log("🎙 Listening...");
+  recog.onspeechend = () => console.log("Speech ended");
+  recog.onresult = e => {
+    result.textContent = e.results[0][0].transcript;
+  };
+  recog.onerror = e => {
+    console.error("Error:", e.error);
+    alert("Speech error: " + e.error);
+  };
+
+  recog.start();
+};
+</script>

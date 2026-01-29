@@ -1,0 +1,2 @@
+I have experience in Python, Machine Learning, and Data Science.
+I worked on projects involving pandas, scikit-learn, and data visualization.
